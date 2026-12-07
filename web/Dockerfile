@@ -24,7 +24,7 @@ RUN npm run build --workspace web
 # released versions, rebuilt automatically): no shell or package manager, runs as
 # non-root, so it listens on 8080. Mainline rather than stable: Wolfi's public
 # nginx-stable is stuck at 1.30.2 with unfixed CVEs, mainline has none.
-FROM ghcr.io/neilcar/distroless/nginx:mainline@sha256:3a192b1600a8e26fddd822a1ca652354e7fbebae27c42141be67f9e84a50ee3e
+FROM ghcr.io/neilcar/distroless/nginx:mainline@sha256:cd66160559c4abae899b027b5aa3f8e3558213eb4f1d8abf1573f8a3700a250d
 COPY web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/web/dist /usr/share/nginx/html
 EXPOSE 8080
